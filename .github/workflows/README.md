@@ -11,6 +11,12 @@
    the `extension` artifact, and creates the GitHub Release with it attached.
 3. **`publish`**: downloads that **same** `.vsix` and publishes it to the VS
    Code Marketplace with `vsce publish --packagePath`.
+4. **`publish-openvsx`**: publishes that same `.vsix` to Open VSX with
+   `ovsx publish --trusted-publishing`, in parallel with `publish`. It stores no
+   token: Open VSX trusts this repository's `release.yml` by its GitHub OIDC
+   token, so renaming the file breaks it.
+5. **`announce`**: once `publish` succeeds, posts the release to Slack
+   #releases. It cannot fail the release.
 
 Step 3 is worth reading twice. It used to re-checkout and re-run `vsce publish`,
 which repackages from source, so the Marketplace got a *different build* from
@@ -47,7 +53,7 @@ To enable publishing:
    ```
 
 Pre-release tags (`v0.1.0-beta`) build and create a Release but do not publish
-to the Marketplace.
+to the Marketplace or Open VSX.
 
 ## CI Workflow
 
