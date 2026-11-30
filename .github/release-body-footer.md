@@ -38,4 +38,4 @@ Drop-in LLM security for your applications - directly in VS Code.
 
 📖 **Documentation**: https://docs.promptguard.co
 🏠 **Homepage**: https://promptguard.co
-🐛 **Issues**: https://github.com/promptguard/promptguard-vscode/issues
+🐛 **Issues**: https://github.com/promptguardhq/promptguard-vscode/issues
