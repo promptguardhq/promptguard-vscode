@@ -143,6 +143,7 @@ The status bar shows:
 - **Active** - PromptGuard is active and protecting your app
 - **Disabled** - PromptGuard is temporarily disabled
 - **Not initialized** - PromptGuard hasn't been set up yet
+- **Unavailable** - The CLI could not report a status (for example, it is not installed); hover for the cause
 
 Click the status bar to view detailed status.
 
