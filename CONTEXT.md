@@ -17,8 +17,9 @@ conversation the time to work out which was meant. Also avoid: add-on, IDE
 integration.
 
 **CLI wrapper**:
-The single seam every CLI invocation passes through. Nothing else in the
-extension spawns a process.
+The single seam every CLI command passes through. Nothing else in the
+extension spawns a process, except the installer, which runs `--version` on a
+CLI binary it has just downloaded.
 _Avoid_: client, service, adapter, runner
 
 ### The contract with the CLI
