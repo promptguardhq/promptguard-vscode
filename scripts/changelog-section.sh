@@ -34,7 +34,9 @@ section=$(awk -v v="$ver" '
   grab { print }
 ' "$changelog")
 
-if ! printf '%s' "$section" | grep -q '[^[:space:]]'; then
+# A here-string, not `printf | grep -q`: grep -q stops at the first match, and
+# under pipefail the writer's SIGPIPE failed every section bigger than a pipe buffer.
+if ! grep -q '[^[:space:]]' <<<"$section"; then
   echo "::error::$changelog has no non-empty '## [$ver]' section." >&2
   echo "::error::Write the release notes for $ver, then re-tag." >&2
   exit 1
