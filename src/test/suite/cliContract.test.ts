@@ -21,12 +21,12 @@ const FAKE_KEY = ["pg", "live", "supersecret1234"].join("_");
 //   - Exit codes: 0 = clean/allow, 2 = findings/block, 1 = error
 //     (promptguard-cli/src/commands/scan.rs EXIT_CLEAN/EXIT_FINDINGS and
 //     promptguard-cli/src/main.rs which exits 1 on Err).
-//   - Security scan JSON: SecurityScanResponse in scan.rs, `blocked`,
-//     `decision`, `confidence`, `reason` plus serde-renamed `threatType`,
-//     `eventId`, `processingTimeMs` (null when absent).
+//   - Security scan JSON: the API's answer as sent (scan.rs,
+//     execute_api_scan), `blocked`, `decision`, `confidence`, `reason`,
+//     `threatType` (null when there is none), `eventId`, `processingTimeMs`.
 //   - Local SDK scan JSON: scan.rs print_json, `total_files_scanned`,
 //     `files_with_sdks`, `total_instances`, `providers[]`.
-//   - Redact JSON: RedactResponse in redact.rs, `{ original, redacted,
+//   - Redact JSON: the API's answer as sent (redact.rs), `{ original, redacted,
 //     piiFound }` where piiFound is a list of PII type names.
 //   - Status JSON: status.rs, `initialized`, `status`, `api_key`,
 //     `proxy_url`, `configuration{...}`.
@@ -80,8 +80,7 @@ const SDK_SCAN_FIXTURE = {
 };
 
 // Fixture: `scan --json --file <f>` blocked verdict (exit 2).
-// Shape from promptguard-cli/src/commands/scan.rs `SecurityScanResponse`
-// (serde renames: threatType, eventId, processingTimeMs).
+// Shape of the API's /security/scan answer, which the CLI prints as sent.
 const BLOCKED_SCAN_FIXTURE = {
   blocked: true,
   decision: "block",
@@ -92,8 +91,8 @@ const BLOCKED_SCAN_FIXTURE = {
   processingTimeMs: 41.5,
 };
 
-// Fixture: `scan --json --file <f>` allowed verdict (exit 0). Optional
-// fields serialize as null (no skip_serializing_if in the Rust struct).
+// Fixture: `scan --json --file <f>` allowed verdict (exit 0). `threatType`
+// is null when there is no threat.
 const ALLOWED_SCAN_FIXTURE = {
   blocked: false,
   decision: "allow",
@@ -105,8 +104,8 @@ const ALLOWED_SCAN_FIXTURE = {
 };
 
 // Fixture: `redact --json` (exit 0).
-// Shape from promptguard-cli/src/commands/redact.rs `RedactResponse`
-// (serde rename: piiFound; a list of PII type names, NOT entity objects).
+// Shape of the API's /security/redact answer, which the CLI prints as sent
+// (piiFound is a list of PII type names, NOT entity objects).
 const REDACT_FIXTURE = {
   original: "Contact John at john@example.com",
   redacted: "Contact [NAME] at [EMAIL]",
