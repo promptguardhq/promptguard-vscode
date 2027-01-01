@@ -2,8 +2,9 @@
 
 This extension never calls `api.promptguard.co`. Every scan, redaction, status
 check and project lookup spawns the PromptGuard CLI and parses its stdout. The
-one HTTP request in the codebase asks GitHub for the latest CLI release, so
-that the extension can offer to install the thing it depends on.
+only HTTP requests in the codebase go to GitHub, to look up the latest CLI
+release and download its binary and checksum, so that the extension can offer
+to install the thing it depends on.
 
 The alternative was an API client here: the extension already has to hold an
 API key, and calling the API directly would remove the requirement that a
