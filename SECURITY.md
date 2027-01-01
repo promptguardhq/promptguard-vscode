@@ -11,6 +11,6 @@ keeping a copy, so the two cannot disagree.
 
 ## Security Practices
 
-- Dependencies are monitored via Dependabot alerts and weekly version updates
+- Dependencies are monitored via Dependabot alerts and monthly version updates
 - All PRs require CI to pass before merge
 - Secrets are never committed to the repository
