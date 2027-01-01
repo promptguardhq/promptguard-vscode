@@ -70,7 +70,7 @@ jobs:
           echo "Tag $TAG matches package.json version."
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -120,7 +120,7 @@ jobs:
           echo "--- composed body ---"; cat release-notes.md
 
       - name: Create Release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           name: PromptGuard VS Code Extension v${{ steps.get_version.outputs.VERSION }}
           body_path: release-notes.md
@@ -157,7 +157,7 @@ jobs:
       # Secret Manager is the only store; GitHub holds no secrets. This repo
       # reads as itself (direct Workload Identity Federation, no service account).
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
           project_id: promptguard-production-472014
@@ -182,7 +182,7 @@ jobs:
           echo "Tag $TAG matches package.json version."
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -250,7 +250,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
         with:
           node-version: '22'
           cache: 'npm'
@@ -299,7 +299,7 @@ jobs:
       # Secret Manager is the only store; GitHub holds no secrets. This repo
       # reads as itself (direct Workload Identity Federation, no service account).
       - name: Authenticate to Google Cloud
-        uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ vars.WORKLOAD_IDENTITY_PROVIDER }}
           project_id: promptguard-production-472014
