@@ -50,12 +50,10 @@ export interface StatusResult {
 /**
  * Result of `promptguard scan --json --file/--text` (security threat scan).
  *
- * Wire format is defined by `SecurityScanResponse` in the CLI
- * (promptguard-cli/src/commands/scan.rs): `blocked`, `decision`,
- * `confidence`, `reason` are emitted as-is; `threat_type`, `event_id`, and
- * `processing_time_ms` carry serde renames to `threatType`, `eventId`, and
- * `processingTimeMs`. Optional fields serialize as `null` when absent
- * (no `skip_serializing_if`).
+ * The CLI prints the API's `/security/scan` answer as sent
+ * (promptguard-cli/src/commands/scan.rs, `execute_api_scan`), so these are
+ * the API's own camelCase field names, and the answer can carry fields not
+ * listed here. CLIs before 3.0.0 re-serialized a fixed set of fields instead.
  */
 export interface ThreatDetectionResult {
   blocked: boolean;
@@ -70,10 +68,10 @@ export interface ThreatDetectionResult {
 /**
  * Result of `promptguard redact --json`.
  *
- * Wire format is defined by `RedactResponse` in the CLI
+ * The CLI prints the API's `/security/redact` answer as sent
  * (promptguard-cli/src/commands/redact.rs): `{ original, redacted,
- * piiFound }` where `pii_found` carries a serde rename to `piiFound` and is
- * a plain list of PII type names (not entity objects).
+ * piiFound }` and any newer fields, where `piiFound` is a plain list of PII
+ * type names (not entity objects).
  */
 export interface RedactResult {
   original: string;
